@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rocky Sales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --neon-purple:#9d4edd;
+  --spring-green:#7dd181;
+  --winter-blue:#00d4ff;
+  --halloween-orange:#ff9e00;
+  --cash-green:#00d632;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff}
+
+/* ----- HEADER ----- */
+header{text-align:center;padding:30px 10px 20px;background:linear-gradient(135deg,#111 60%,#222)}
+header h1{display:inline-block;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:3px;color:var(--winter-blue);text-shadow:0 0 5px var(--winter-blue),0 0 10px var(--winter-blue),0 0 20px var(--winter-blue);animation:neon-flicker 2s infinite alternate}
+@keyframes neon-flicker{0%,100%{text-shadow:0 0 5px var(--winter-blue),0 0 10px var(--winter-blue),0 0 20px var(--winter-blue)}50%{text-shadow:0 0 3px var(--winter-blue),0 0 6px var(--winter-blue),0 0 12px var(--winter-blue)}}
+
+/* ----- HOME CARDS ----- */
+#home{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:50px 20px 80px}
+.card{width:260px;background:#1a1a1a;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .3s;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;display:block;min-height:180px;object-fit:cover;background:#172a45}
+.card-body{padding:15px 10px 20px;text-align:center}
+.card-body h3{margin-bottom:8px;color:var(--winter-blue)}
+.price{font-size:1.3rem;font-weight:bold;color:#ffd700}
+
+/* ----- ZOOM ----- */
+.zoom{animation:zoomIn .5s ease forwards}
+@keyframes zoomIn{0%{transform:scale(1);opacity:1}100%{transform:scale(2.5);opacity:0}}
+
+/* ----- DETAIL SECTIONS ----- */
+section.detail{min-height:100vh;padding:100px 20px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.detail img{width:clamp(280px,50vw,420px);border-radius:15px;transform:perspective(1000px) rotateY(-8deg);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.detail h2{margin:25px 0 10px;font-size:2.2rem}
+.detail p{max-width:600px;line-height:1.6;margin-bottom:20px}
+.trust{display:flex;gap:15px;margin:20px 0;flex-wrap:wrap;justify-content:center}
+.badge{border:1px solid;border-radius:8px;padding:8px 14px;font-size:.9rem}
+.buy-btn{margin-top:25px;padding:14px 36px;font-size:1.1rem;font-weight:bold;border:none;border-radius:30px;cursor:pointer;transition:.3s;box-shadow:0 0 15px}
+.discord-btn{margin-top:15px;padding:10px 24px;font-size:1rem;font-weight:bold;border:none;border-radius:25px;cursor:pointer;transition:.3s;box-shadow:0 0 12px}
+
+/* ----- FROST (Christmas) ----- */
+#frost-detail{background:linear-gradient(180deg,#0a192f 0%,#172a45 100%)}
+#frost-detail h2{color:var(--winter-blue)}
+#frost-detail .badge{border-color:var(--winter-blue);background:#00d4ff22}
+#frost-detail .buy-btn{background:var(--winter-blue);color:#000;box-shadow:0 0 15px var(--winter-blue)}
+#frost-detail .buy-btn:hover{background:#fff;box-shadow:0 0 25px #fff}
+#frost-detail .discord-btn{background:#5865F2;color:#fff;box-shadow:0 0 12px #5865F2}
+.frost-snow{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.frost-snow::before{content:'';position:absolute;width:100%;height:100%;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:50px 50px;animation:snow 12s linear infinite}
+@keyframes snow{0%{transform:translateY(-100px)}100%{transform:translateY(100vh)}}
+
+/* ----- NEON (Halloween) ----- */
+#neon-detail{background:linear-gradient(180deg,#1a0633 0%,#3d0b66 100%)}
+#neon-detail h2{color:var(--neon-purple)}
+#neon-detail .badge{border-color:var(--neon-purple);background:#9d4edd22}
+#neon-detail .buy-btn{background:var(--neon-purple);color:#fff;box-shadow:0 0 15px var(--neon-purple)}
+#neon-detail .buy-btn:hover{background:#c77dff;box-shadow:0 0 25px #c77dff}
+#neon-detail .discord-btn{background:#5865F2;color:#fff;box-shadow:0 0 12px #5865F2}
+.bat{position:absolute;font-size:20px;animation:fly 15s linear infinite}
+@keyframes fly{0%{transform:translateX(-50px) translateY(100vh) rotate(0deg)}100%{transform:translateX(100vw) translateY(-50px) rotate(360deg)}}
+
+/* ----- GIRAFFE (Spring) ----- */
+#giraffe-detail{background:linear-gradient(180deg,#1e3c1e 0%,#3d6d3d 100%)}
+#giraffe-detail h2{color:var(--spring-green)}
+#giraffe-detail .badge{border-color:var(--spring-green);background:#7dd18122}
+#giraffe-detail .buy-btn{background:var(--spring-green);color:#000;box-shadow:0 0 15px var(--spring-green)}
+#giraffe-detail .buy-btn:hover{background:#a1f1a5;box-shadow:0 0 25px #a1f1a5}
+#giraffe-detail .discord-btn{background:#5865F2;color:#fff;box-shadow:0 0 12px #5865F2}
+.petal{position:absolute;font-size:24px;animation:fall 12s linear infinite}
+@keyframes fall{0%{transform:translateY(-50px) rotate(0deg)}100%{transform:translateY(100vh) rotate(360deg)}}
+
+/* ----- CONTACT BAR ----- */
+.contact-bar{width:100%;background:#0006;text-align:center;padding:15px 10px;margin-top:auto;font-size:.95rem;letter-spacing:.5px}
+.contact-bar a{color:#00d4ff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header><h1>Rocky Sales</h1></header>
+
+<main id="home">
+  <div class="card" onclick="zoomTo('frost-detail')">
+    <img src="frost.jpg" alt="Frost Dragon">
+    <div class="card-body"><h3>Frost Dragon</h3><div class="price">$100</div></div>
+  </div>
+  <div class="card" onclick="zoomTo('neon-detail')">
+    <img src="neon.jpg" alt="Neon Shadow Dragon">
+    <div class="card-body"><h3>Neon Shadow Dragon</h3><div class="price">$380</div></div>
+  </div>
+  <div class="card" onclick="zoomTo('giraffe-detail')">
+    <img src="giraffe.jpg" alt="Giraffe">
+    <div class="card-body"><h3>Giraffe</h3><div class="price">$150</div></div>
+  </div>
+</main>
+
+<!-- FROST – Christmas -->
+<section id="frost-detail" class="detail">
+  <div class="frost-snow"></div>
+  <img src="frost.jpg" alt="Frost Dragon">
+  <h2>❄️ Frost Dragon – Winter Legend</h2>
+  <p>Hatch-date: December 2019 • Original Robux: 1,000<br>Limited Christmas pet—icy breath, crystal wings. High demand = high value.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(100)">Buy Frost Dragon – $100</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <div class="contact-bar">📞 <a href="tel:7185980457">718-598-0457</a> • Discord: rockythebells2</div>
+</section>
+
+<!-- NEON – Halloween -->
+<section id="neon-detail" class="detail">
+  <span class="bat">🦇</span><span class="bat" style="animation-delay:3s;">🦇</span><span class="bat" style="animation-delay:6s;">🦇</span>
+  <img src="neon.jpg" alt="Neon Shadow Dragon">
+  <h2>🕸️ Neon Shadow Dragon – Halloween Phantom</h2>
+  <p>Hatch-date: October 2019 • Original Robux: 1,000 (×4 for neon)<br>Glowing purple nebula veins, shadow aura. Rare Halloween icon.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(380)">Buy Neon Shadow – $380</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <div class="contact-bar">📞 <a href="tel:7185980457">718-598-0457</a> • Discord: rockythebells2</div>
+</section>
+
+<!-- GIRAFFE – Spring -->
+<section id="giraffe-detail" class="detail">
+  <span class="petal">🌸</span><span class="petal" style="left:20%;animation-delay:2s;">🌺</span><span class="petal" style="left:80%;animation-delay:4s;">🌼</span>
+  <img src="giraffe.jpg" alt="Giraffe">
+  <h2>🌷 Giraffe – Spring Spectacle</h2>
+  <p>Hatch-date: July 2019 • Original Robux: 750<br>Tallest limited pet, safari royalty. Blossoming value every season.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(150)">Buy Giraffe – $150</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <div class="contact-bar">📞 <a href="tel:7185980457">718-598-0457</a> • Discord: rockythebells2</div>
+</section>
+
+<script>
+function zoomTo(id){
+  const card = event.currentTarget;
+  card.classList.add('zoom');
+  setTimeout(()=>{
+    card.classList.remove('zoom');
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  },500);
+}
+function openCashApp(amount){
+  window.open('https://cash.app/$ChristianYepez4/'+amount,'_blank');
+}
+</script>
+</body>
+</html>
